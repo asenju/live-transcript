@@ -1,0 +1,20 @@
+# Default to keeping local material out of Git. Review new file types before sharing them.
+*
+!/.gitignore
+!/README.md
+!/Package.swift
+!/install.sh
+!/Resources/
+!/Resources/AppIcon.icns
+!/Sources/
+!/Sources/LiveTranscriptMac/
+!/Sources/LiveTranscriptMac/*.swift
+!/Sources/TranscriptCore/
+!/Sources/TranscriptCore/*.swift
+!/Tests/
+!/Tests/TranscriptCoreTests/
+!/Tests/TranscriptCoreTests/*.swift
+!/script/
+!/script/build.sh
+!/script/release.sh
+!/script/test_core_fixtures.py
