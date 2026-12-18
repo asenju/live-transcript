@@ -2,6 +2,14 @@
 
 Live Transcript picks up questions on your Mac during a call. It can check supported code settings on GitHub against what you said in earlier Granola meetings. When someone asks a question, use **Answer now** or leave **Auto-answer** on. Check the source before you repeat an answer. Overlapping voices can cause the app to miss words or part of a question.
 
+[![Live Transcript shows a customer’s question alongside two sources. The last call said 30 days. GitHub now says 365.](docs/images/live-answer.png)](docs/images/live-answer.png)
+
+*In this example, the customer remembers 30 days of audit logs. The code now says 365. Which plans got the change?*
+
+| Check the release notes | Compare with a competitor |
+| --- | --- |
+| [![Pro includes a year of audit logs. Starter still gets 30 days.](docs/images/plan-details.png)](docs/images/plan-details.png) | [![Saved research shows the competitor’s Pro plan now includes a year of audit logs too.](docs/images/competitor-check.png)](docs/images/competitor-check.png) |
+
 ## Try it without a meeting
 
 1. Open **Live Transcript**. In **Connect your sources**, click **Try it**.
