@@ -38,7 +38,7 @@ actor LocalDraftWriter {
         Answer:
         """
         do {
-            let response = try await session.respond(to: request, options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 4))
+            let response = try await session.respond(to: request, options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 4))
             guard !Task.isCancelled else { return nil }
             return decision.applying(response.content, to: evidence)
         } catch { return nil }
@@ -61,7 +61,7 @@ actor LocalDraftWriter {
         }.joined(separator: "\n\n")
         do {
             let result = try await current.respond(to: "Facts (current prep takes priority):\n\(context)\n\nQuestion: \(question)\nSpoken answer:",
-                options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 100))
+                options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 100))
             guard !Task.isCancelled else { return nil }
             return evidence.checkedDraft(result.content, for: question)
         } catch { return nil }
