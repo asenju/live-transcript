@@ -96,14 +96,14 @@ public struct MeetingSearchIndex: Sendable {
             .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
     }
 
-    /// Every query word must match; the last may be a prefix, so results appear while typing.
+    /// Only the word still being typed can match a prefix, even when we skip stop words.
     public func search(_ query: String, limit: Int = 40, perMeeting: Int = 5) -> [MeetingSearchHit] {
-        var terms = Self.tokens(query)
-        let meaningful = terms.filter { !Self.stopWords.contains($0) }
-        if !meaningful.isEmpty { terms = meaningful }
+        let queryTokens = Self.tokens(query)
+        let meaningful = queryTokens.filter { !Self.stopWords.contains($0) }
+        let terms = meaningful.isEmpty ? queryTokens : meaningful
         guard let lastTerm = terms.last else { return [] }
-        let allowPrefix = lastTerm.count >= 2 && !(query.last?.isWhitespace ?? false)
-        let phrase = Self.tokens(query).joined(separator: " ")
+        let allowPrefix = lastTerm == queryTokens.last && lastTerm.count >= 2 && !(query.last?.isWhitespace ?? false)
+        let phrase = queryTokens.joined(separator: " ")
         var hits: [MeetingSearchHit] = []
         for meeting in meetings.values {
             var matched: Set<Int>?
